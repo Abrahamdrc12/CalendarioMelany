@@ -1,0 +1,141 @@
+<!-- Fondo -->
+<div class="cielo" aria-hidden="true">
+  @for (l of luces; track $index) {
+    <span class="bokeh" [style.left.%]="l.x" [style.top.%]="l.y" [style.width.px]="l.s" [style.height.px]="l.s" [style.animationDuration.s]="l.d" [style.animationDelay.s]="l.r"></span>
+  }
+  @for (e of estrellas; track $index) {
+    <span class="estrella" [style.left.%]="e.x" [style.top.%]="e.y" [style.width.px]="e.s" [style.height.px]="e.s" [style.animationDuration.s]="e.d" [style.animationDelay.s]="e.r"></span>
+  }
+  @for (n of nieve; track $index) {
+    <span class="petalo" [style.left.%]="n.x" [style.width.px]="n.s * 2.4" [style.height.px]="n.s * 2.4" [style.opacity]="n.o" [style.animationDuration.s]="n.d" [style.animationDelay.s]="n.r"></span>
+  }
+</div>
+
+@for (c of corazones; track $index) {
+  <span class="cora" [style.left.%]="c.x" [style.fontSize.px]="c.s" [style.animationDuration.s]="c.d" [style.animationDelay.s]="c.r">{{ c.t }}</span>
+}
+
+<div class="guirnalda" aria-hidden="true">
+  <svg viewBox="0 0 100 70" preserveAspectRatio="none"><path d="M0 6 Q25 62 50 6 Q75 62 100 6" /></svg>
+  @for (b of bombillos; track $index) {
+    <span class="bombillo" [style.left.%]="b.x" [style.top.px]="b.y" [style.--c]="b.c" [style.animationDelay.s]="b.d"></span>
+  }
+</div>
+
+<section class="pantalla"
+  [class.abriendo]="fase !== 'cerrada'"
+  [class.plana]="fase === 'plana' || fase === 'calendario'"
+  [class.lista]="fase === 'calendario'">
+
+  <!-- Titulos -->
+  <div class="cabecera">
+    <div class="tit tit-intro">
+      <p class="peque">✨ un regalo para ti ✨</p>
+      <h1>Calendario de adviento<span>Melany</span></h1>
+    </div>
+
+    <div class="tit tit-cal">
+      <p class="peque">Calendario de adviento</p>
+      <h2>Melany</h2>
+      <div class="progreso">
+        <div class="barra"><i [style.width.%]="progreso"></i></div>
+        <p>{{ svc.total() }} de {{ total }} regalitos abiertos</p>
+      </div>
+      @if (hayProxima) { <p class="cuenta">🎁 Próximo regalito en <b>{{ cuenta }}</b></p> }
+    </div>
+  </div>
+
+  <!-- La caja de regalo -->
+  <div class="escena">
+    <div class="caja3d">
+      <div class="suelo"></div>
+
+      <!-- Bandeja con los regalitos adentro -->
+      <div class="bandeja">
+        <div class="pared p-frente"></div>
+        <div class="pared p-atras"></div>
+        <div class="pared p-izq"></div>
+        <div class="pared p-der"></div>
+        <main class="piso">
+          @for (g of gifts; track g.dia; let i = $index) {
+            @let p = paleta(g.dia);
+            <button class="regalo {{ svc.estado(g.dia) }} {{ patron(g.dia) }}"
+              [class.sacude]="sacudir === g.dia"
+              [class.abriendo-mini]="abriendoDia === g.dia"
+              [style.--i]="i" [style.--r.deg]="giro(g.dia)"
+              [style.--c1]="p[0]" [style.--c2]="p[1]" [style.--cinta]="p[2]"
+              (click)="tocar(g)" [attr.aria-label]="'Regalito ' + g.dia">
+              <span class="mg">
+                <i class="cv"></i><i class="ch"></i>
+                <span class="num">
+                  @if (svc.estado(g.dia) === 'abierta') { <span class="asoma">{{ icono(g.tipo) }}</span> }
+                  @else { {{ g.dia }} }
+                </span>
+              </span>
+              @if (svc.estado(g.dia) === 'disponible') { <i class="destellito d1">✦</i><i class="destellito d2">✦</i> }
+              @if (abriendoDia === g.dia) {
+                @for (c of chispitas; track $index) {
+                  <span class="chispita" [style.--dx.px]="c.dx" [style.--dy.px]="c.dy">{{ c.t }}</span>
+                }
+              }
+            </button>
+          }
+        </main>
+      </div>
+
+      <!-- Tapa -->
+      @if (fase === 'cerrada' || fase === 'abriendo') {
+        <div class="tapa" role="button" tabindex="0" (click)="abrirCaja()" (keydown.enter)="abrirCaja()" aria-label="Abrir el regalo">
+          <span class="pared p-frente"></span>
+          <span class="pared p-atras"></span>
+          <span class="pared p-izq"></span>
+          <span class="pared p-der"></span>
+          <span class="cara">
+            <i class="cinta-v"></i><i class="cinta-h"></i>
+            <i class="etiqueta"><em>Para</em><b>Melany</b><small>diciembre 2026</small></i>
+          </span>
+          <span class="mono"><i class="bl bl-i"></i><i class="bl bl-d"></i><i class="cola cola-i"></i><i class="cola cola-d"></i><i class="nudo"></i></span>
+        </div>
+      }
+    </div>
+
+    @if (fase === 'abriendo') {
+      <div class="destello"></div>
+      @for (c of chispas; track $index) {
+        <span class="chispa" [style.--dx.px]="c.dx" [style.--dy.px]="c.dy" [style.animationDelay.s]="0.7 + c.d" [style.fontSize.px]="c.s">{{ c.t }}</span>
+      }
+    }
+  </div>
+
+  <div class="pie">
+    <p class="regla">{{ total }} regalitos, una sorpresa por día.<br>Solo se abre el que toca hoy, mi princesa 💗</p>
+    <p class="pista-toca">Toca el regalo para abrirlo</p>
+  </div>
+</section>
+
+@if (aviso) { @for (k of [avisoId]; track k) { <div class="aviso">{{ aviso }}</div> } }
+
+<!-- Tarjeta -->
+@if (sel; as g) {
+  <div class="velo" [class.cerrando]="cerrando" (click)="cerrar()">
+    <article [class]="'carta t-' + g.tipo" (click)="$event.stopPropagation()">
+      <div class="cinta-carta"><i class="lazo"><b></b></i></div>
+      <div class="icono">{{ icono(g.tipo) }}</div>
+      <p class="dia">Regalito {{ g.dia }}</p>
+      <h3>{{ g.titulo }}</h3>
+      @if (g.imagen) { <img [src]="g.imagen" alt=""> }
+      <p class="texto">{{ g.texto }}</p>
+      @if (g.respuesta) {
+        @if (verRespuesta) { <p class="resp">{{ g.respuesta }}</p> }
+        @else { <button class="boton chico" (click)="verRespuesta = true">Ver respuesta</button> }
+      }
+      @if (g.cancion) {
+        <div class="player">
+          <button (click)="pausa()" [attr.aria-label]="sonando ? 'Pausar' : 'Reproducir'">{{ sonando ? '⏸' : '▶' }}</button>
+          <input type="range" min="0" max="1" step="0.05" [value]="volumen" (input)="vol($any($event.target).value)" aria-label="Volumen">
+        </div>
+      }
+      <button class="boton chico" (click)="cerrar()">Cerrar 💗</button>
+    </article>
+  </div>
+}
