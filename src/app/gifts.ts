@@ -22,7 +22,7 @@ export const GIFTS: Gift[] = [
   { dia: 3, tipo: 'vale', titulo: 'Cupon', texto: 'Hoy nos vemos hermosa, y ya sé que va a ser un día hermoso. Para empezarlo bien, aquí va tu primer regalito: un antojo invitado por mí. Tú decides, me escribes al whatsapp tu antojito.💗' },
   { dia: 4, tipo: 'adivinanza', titulo: '¿Qué prefieres?', texto: '¿Pizza o hamburguesa? Toca para ver qué pienso yo.', respuesta: 'Yo elijo lo que elijas tú, princesa.' },
   { dia: 5, tipo: 'cancion', titulo: 'Canción del día', texto: 'Mi mente suena así cuando pienso en ti:', cancion: 'musica/dia05.mp3' },
-  { dia: 6, tipo: 'reto', titulo: 'Reto', texto: 'Cuéntame tres cosas sobre ti, dos reales y una inventada. Yo adivino cuál es la mentira.' },
+  { dia: 6, tipo: 'carta', titulo: 'Recuerda', texto: 'Si algún día te preguntas por qué te trato tan bonito, recuerda que no todos los día uno encuentra a una persona que le transmite paz sin siquiera estar cerca. 💗' },
   { dia: 7, tipo: 'carta', titulo: 'Un recuerdo', texto: 'Hoy no hay un regalo, princesa. Hoy solo quiero decirte algo: si algún día necesitas ayuda, la que sea, voltea a verme. Siempre voy a hacer lo posible por escucharte y entenderte, porque si mil veces me necesitas, mil veces voy a estar para ti.' },
   { dia: 8, tipo: 'vale', titulo: 'Cupon para una peli', texto: 'Tú eliges la peli. Tu decides si en cine o en casa.' },
   { dia: 9, tipo: 'carta', titulo: 'Tres frases para mi contadora', texto: '1) Contigo mi balance siempre cuadra  2) Eres mi mejor activo y la inversión que nunca quiero cerrar  3) En mi debe y haber, tú siempre estás del lado del haber.' },
