@@ -36,9 +36,9 @@ export const GIFTS: Gift[] = [
   { dia: 17, tipo: 'carta', titulo: 'Buenos dias', texto: 'Que hoy te salga todo bien, que te rías mucho y que cada cosa pequeña te recuerde que eres importante. Que tengas un día hermoso. ☀️' },
   { dia: 18, tipo: 'carta', titulo: 'Recuerda', texto: 'Quiero que hoy recuerdes algo: eres la mejor, y eso no depende de lo que salga bien o mal. En todo lo que hagas, ve un paso a la vez. Lo importante es seguir avanzando, y tú ya vas por buen camino.' },
   { dia: 19, tipo: 'vale', titulo: 'Bono para tarde de juegos', texto: 'Vale por una tarde de juegos en mi PC. Tú eliges el juego, y yo te reto a ganarme. Aviso: no me voy a dejar.' },
-  { dia: 20, tipo: 'vale', titulo: 'Bono por una cena especial', texto: 'Una cena pensada solo para ti.' },
-  { dia: 21, tipo: 'carta', titulo: 'Algo viene en camino', texto: 'Hoy llegó una noticia: Papá Noel ya salió del Polo Norte y viene con tu regalito. 🎁 Dice que eres la primera a la que le va a entregar el regalo.' },
+  { dia: 20, tipo: 'vale', titulo: 'Bono por una cena especial', texto: 'Una cena pensada solo para ti. (Dia y hora lo hablamos por whatsapp)' },
+  { dia: 21, tipo: 'carta', titulo: 'Algo viene en camino', texto: 'Hoy llegó una noticia: Papá Noel ya salió del Polo Norte y viene con tu regalito. 🎁 Dice que eres la primera a la que le va a entregar el regalo. (Aunque estoy seguro que para este dia ya habras recibido mi regalo)' },
   { dia: 22, tipo: 'carta', titulo: 'Especial', texto: 'Quería que este diciembre tuviera algo bonito para ti. Si estos regalitos te sacaron una sonrisa, aunque sea pequeña, entonces valió la pena todo el trabajo.' },
   { dia: 23, tipo: 'vale', titulo: 'Bono', texto: 'Bono por una salida en enero, a donde tú quieras. Será nuestro primer recuerdo del año nuevo.' },
-  { dia: 24, tipo: 'carta', titulo: 'Nochebuena', texto: 'Felizzzzzzzz navidadddd, quería que este fuera uno de los primeros mensajes que leas. Espero que pases el dia rodeada de gente que te quiere, que comas rico y que te rías mucho. Gracias por haber abierto cada regalito conmigo.' },
+  { dia: 24, tipo: 'carta', titulo: 'Nochebuena', texto: 'Felizzzzzzzz navidaddd, si tuviera que hablar de mi parte favorita del año, sin duda hablaria de como tu y yo coincidimos. Quería que este fuera uno de los primeros mensajes que leas. Espero que pases el dia rodeada de gente que te quiere, que comas rico y que te rías mucho. Gracias por haber abierto cada regalito conmigo.' },
 ];
