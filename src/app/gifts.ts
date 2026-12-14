@@ -1,5 +1,5 @@
 export const CONFIG = {
-  year: 2025,
+  year: 2026,
   mes: 11,               // 0 = enero ... 11 = diciembre
   soloUnoPorDia: false,  // true = ademas, maximo un regalito abierto por dia natural
   modoPrueba: false,     // true = todo desbloqueado (solo para probar)
