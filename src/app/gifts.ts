@@ -1,5 +1,5 @@
 export const CONFIG = {
-  year: 2026,
+  year: 2025,
   mes: 11,               // 0 = enero ... 11 = diciembre
   soloUnoPorDia: false,  // true = ademas, maximo un regalito abierto por dia natural
   modoPrueba: false,     // true = todo desbloqueado (solo para probar)
@@ -31,8 +31,8 @@ export const GIFTS: Gift[] = [
   { dia: 12, tipo: 'vale', titulo: 'Bono por un abrazo', texto: 'Para cobrar cuando quieras, sin fecha de vencimiento.' },
   { dia: 13, tipo: 'carta', titulo: 'Frase del dia', texto: 'No se si cada dia te pones mas hermosa o yo me vuelvo loco por ti.' },
   { dia: 14, tipo: 'carta', titulo: 'Me haces feliz', texto: 'Y lo mas lindo de mis dias es cuando suena una notificacion en el telefono y eres tu...' },
-  { dia: 15, tipo: 'carta', titulo: 'Frase de el dia', texto: 'Hoy no hay sorpresa grande, solo quiero que sepas que pensé en ti desde temprano. Cada día que abres uno de estos regalitos me quedo con una sonrisa imaginando tu reaccion, y hoy no es la excepción.' },
-  { dia: 16, tipo: 'vale', titulo: 'Bono por una salida', texto: 'Tú eliges el plan y yo te acompaño.' },
+  { dia: 15, tipo: 'cancion', titulo: 'Hoy no hay sorpresa grande', texto: 'Me gustaría poder resolverte todos tus problemas, quitarte todas tus preocupaciones y hacer que nunca tengas un mal día. Pero sé que no puedo solucionar todo lo que te pasa, y aunque a veces quisiera tener ese poder, lo que sí puedo hacer es intentar que tus días sean un poquito más bonitos, sacarte una sonrisa cuando las cosas no van bien y recordarte que en tus días difíciles, tienes a alguien que quiere verte feliz.' , cancion: 'musica/dia19.mp3' },
+  { dia: 16, tipo: 'vale', titulo: 'Bono por una salida', texto: 'Cada día que abres uno de estos regalitos me quedo con una sonrisa imaginando tu reaccion, y hoy no es la excepción. Hoy es diferente esta vez tu eliges el pan y yo te acompaño' },
   { dia: 17, tipo: 'carta', titulo: 'Buenos dias', texto: 'Que hoy te salga todo bien, que te rías mucho y que cada cosa pequeña te recuerde que eres importante. Que tengas un día hermoso. ☀️' },
   { dia: 18, tipo: 'carta', titulo: 'Recuerda', texto: 'Quiero que hoy recuerdes algo: eres la mejor, y eso no depende de lo que salga bien o mal. En todo lo que hagas, ve un paso a la vez. Lo importante es seguir avanzando, y tú ya vas por buen camino.' },
   { dia: 19, tipo: 'vale', titulo: 'Bono para tarde de juegos', texto: 'Vale por una tarde de juegos en mi PC. Tú eliges el juego, y yo te reto a ganarme. Aviso: no me voy a dejar.' },
@@ -40,5 +40,5 @@ export const GIFTS: Gift[] = [
   { dia: 21, tipo: 'carta', titulo: 'Algo viene en camino', texto: 'Hoy llegó una noticia: Papá Noel ya salió del Polo Norte y viene con tu regalito. 🎁 Dice que eres la primera a la que le va a entregar el regalo. (Aunque estoy seguro que para este dia ya habras recibido mi regalo)' },
   { dia: 22, tipo: 'carta', titulo: 'Especial', texto: 'Quería que este diciembre tuviera algo bonito para ti. Si estos regalitos te sacaron una sonrisa, aunque sea pequeña, entonces valió la pena todo el trabajo.' },
   { dia: 23, tipo: 'vale', titulo: 'Bono', texto: 'Bono por una salida en enero, a donde tú quieras. Será nuestro primer recuerdo del año nuevo.' },
-  { dia: 24, tipo: 'carta', titulo: 'Nochebuena', texto: 'Felizzzzzzzz navidaddd, si tuviera que hablar de mi parte favorita del año, sin duda hablaria de como tu y yo coincidimos. Quería que este fuera uno de los primeros mensajes que leas. Espero que pases el dia rodeada de gente que te quiere, que comas rico y que te rías mucho. Gracias por haber abierto cada regalito conmigo.' },
+  { dia: 24, tipo: 'cancion', titulo: 'Nochebuena', texto: 'Felizzzzzzzz navidaddd, si tuviera que hablar de mi parte favorita del año, sin duda hablaria de como tu y yo coincidimos. Quería que este fuera uno de los primeros mensajes que leas. Espero que pases el dia rodeada de gente que te quiere, que comas rico y que te rías mucho. Gracias por haber abierto cada regalito conmigo.', cancion: 'musica/dia24.mp3' },
 ];
